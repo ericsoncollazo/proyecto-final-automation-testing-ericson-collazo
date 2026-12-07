@@ -11,6 +11,7 @@ class PaginaInicioSesion:
     CAMPO_CLAVE = (By.ID, "password")
     BOTON_INGRESAR = (By.ID, "login-button")
     TITULO_INVENTARIO = (By.CSS_SELECTOR, ".title")
+    MENSAJE_ERROR = (By.CSS_SELECTOR, "[data-test='error']")
 
     def __init__(self, navegador):
         self.navegador = navegador
@@ -32,3 +33,7 @@ class PaginaInicioSesion:
             self.navegador.find_element(*self.TITULO_INVENTARIO).text == "Products"
         )
         return llego_al_inventario and muestra_titulo
+
+    def mensaje_error(self):
+        """Devuelve el mensaje que muestra SauceDemo cuando falla el acceso."""
+        return self.navegador.find_element(*self.MENSAJE_ERROR).text
