@@ -50,5 +50,11 @@ Los siete casos UI verifican el inicio de sesión, distintos errores de credenci
 python -m pytest -m ui
 ```
 
-Las pruebas API, los datos externos y los reportes se incorporarán en las siguientes etapas.
+Los tres casos API cubren consulta, creación y eliminación simulada de publicaciones en [JSONPlaceholder](https://jsonplaceholder.typicode.com/). El servicio devuelve respuestas de prueba: las operaciones de creación y eliminación no persisten cambios en el servidor. Para ejecutar solamente los casos API:
+
+```bash
+python -m pytest -m api -v
+```
+
+Los datos externos y los reportes se incorporarán en las siguientes etapas.
 
