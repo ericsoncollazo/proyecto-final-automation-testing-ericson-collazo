@@ -27,3 +27,16 @@ def test_usuario_bloqueado_no_inicia_sesion(navegador):
     assert pagina.mensaje_error() == (
         "Epic sadface: Sorry, this user has been locked out."
     )
+
+
+@pytest.mark.ui
+def test_clave_incorrecta_muestra_mensaje_de_error(navegador):
+    """Una clave incorrecta muestra el aviso de credenciales inválidas."""
+    pagina = PaginaInicioSesion(navegador)
+    pagina.abrir()
+    pagina.iniciar_sesion("standard_user", "clave_incorrecta")
+
+    assert pagina.mensaje_error() == (
+        "Epic sadface: Username and password do not match any user in this service"
+    )
+

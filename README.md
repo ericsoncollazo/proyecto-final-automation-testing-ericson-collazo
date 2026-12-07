@@ -44,10 +44,11 @@ python -m pip install -r requirements.txt
 pytest
 ```
 
-Los primeros casos UI verifican el inicio de sesión del usuario estándar y el rechazo del usuario bloqueado en SauceDemo. Para ejecutarlos necesitás Google Chrome instalado:
+Los primeros casos UI verifican el inicio de sesión del usuario estándar, el rechazo del usuario bloqueado y el rechazo de una clave incorrecta en SauceDemo. Para ejecutarlos necesitás Google Chrome instalado:
 
 ```bash
 python -m pytest -m ui
 ```
 
 Las pruebas API, los demás casos UI, los datos externos y los reportes se incorporarán en las siguientes etapas.
+
