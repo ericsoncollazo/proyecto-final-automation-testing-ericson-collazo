@@ -40,3 +40,23 @@ def test_clave_incorrecta_muestra_mensaje_de_error(navegador):
         "Epic sadface: Username and password do not match any user in this service"
     )
 
+
+@pytest.mark.ui
+def test_usuario_vacio_muestra_mensaje_requerido(navegador):
+    """Un usuario vacío muestra el aviso de campo obligatorio."""
+    pagina = PaginaInicioSesion(navegador)
+    pagina.abrir()
+    pagina.iniciar_sesion("", "secret_sauce")
+
+    assert pagina.mensaje_error() == "Epic sadface: Username is required"
+
+
+@pytest.mark.ui
+def test_clave_vacia_muestra_mensaje_requerido(navegador):
+    """Una clave vacía muestra el aviso de campo obligatorio."""
+    pagina = PaginaInicioSesion(navegador)
+    pagina.abrir()
+    pagina.iniciar_sesion("standard_user", "")
+
+    assert pagina.mensaje_error() == "Epic sadface: Password is required"
+
