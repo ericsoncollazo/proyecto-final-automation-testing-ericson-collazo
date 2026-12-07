@@ -1,11 +1,23 @@
 """Casos API para el servicio de prueba JSONPlaceholder."""
 
+import json
+from pathlib import Path
+
 import pytest
 import requests
 
 
 URL_BASE = "https://jsonplaceholder.typicode.com"
 TIEMPO_ESPERA = 10
+
+
+def cargar_publicaciones():
+    """Lee los casos de creación desde el archivo JSON del proyecto."""
+    ruta_datos = (
+        Path(__file__).resolve().parents[2] / "datos" / "publicaciones.json"
+    )
+    with ruta_datos.open(encoding="utf-8") as archivo:
+        return json.load(archivo)["publicaciones"]
 
 
 @pytest.mark.api
@@ -25,14 +37,13 @@ def test_consultar_publicacion_existente():
 
 
 @pytest.mark.api
-def test_crear_publicacion_devuelve_datos_enviados():
+@pytest.mark.parametrize(
+    "datos",
+    cargar_publicaciones(),
+    ids=["usuario-1", "usuario-2"],
+)
+def test_crear_publicacion_devuelve_datos_enviados(datos):
     """La creación devuelve una publicación con los datos enviados."""
-    datos = {
-        "userId": 1,
-        "title": "Publicación de prueba automatizada",
-        "body": "Contenido de prueba para validar la respuesta de la API.",
-    }
-
     respuesta = requests.post(
         f"{URL_BASE}/posts",
         json=datos,
