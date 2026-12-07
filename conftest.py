@@ -68,7 +68,7 @@ def pytest_runtest_makereport(item, call):
             logger.exception("No se pudo guardar la captura de %s", reporte.nodeid)
 
 
-def pytest_html_report_title(reporte):
+def pytest_html_report_title(report):
     """Asigna un título en español al informe HTML."""
-    reporte.title = "Reporte de pruebas de automatización"
+    report.title = "Reporte de pruebas de automatización"
 
