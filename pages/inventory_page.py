@@ -7,7 +7,12 @@ class PaginaInventario:
     """Representa el inventario de productos de SauceDemo."""
 
     NOMBRES_PRODUCTOS = (By.CSS_SELECTOR, ".inventory_item_name")
-    BOTON_AGREGAR_MOCHILA = (By.ID, "add-to-cart-sauce-labs-backpack")
+    BOTON_AGREGAR_MOCHILA = (
+        By.XPATH,
+        "//*[contains(@class, 'inventory_item_name') "
+        "and normalize-space()='Sauce Labs Backpack']"
+        "/ancestor::*[.//button][1]//button",
+    )
     INSIGNIA_CARRITO = (By.CLASS_NAME, "shopping_cart_badge")
 
     def __init__(self, navegador):
@@ -25,4 +30,3 @@ class PaginaInventario:
     def cantidad_en_carrito(self):
         """Devuelve el número que aparece en la insignia del carrito."""
         return self.navegador.find_element(*self.INSIGNIA_CARRITO).text
-
