@@ -1,0 +1,15 @@
+{
+  "publicaciones": [
+    {
+      "userId": 1,
+      "title": "Publicación de prueba automatizada uno",
+      "body": "Contenido de prueba para el primer usuario."
+    },
+    {
+      "userId": 2,
+      "title": "Publicación de prueba automatizada dos",
+      "body": "Contenido de prueba para el segundo usuario."
+    }
+  ]
+}
+
