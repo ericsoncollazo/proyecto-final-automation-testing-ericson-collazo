@@ -1,4 +1,3 @@
-
 """Caso de demostración que falla para comprobar la captura de pantalla."""
 
 import pytest
