@@ -44,4 +44,10 @@ python -m pip install -r requirements.txt
 pytest
 ```
 
-Las pruebas UI y API se incorporarán en las siguientes etapas. Esta versión contiene únicamente la estructura y configuración inicial.
+La primera prueba UI verifica el inicio de sesión del usuario estándar en SauceDemo. Para ejecutarla necesitás Google Chrome instalado:
+
+```bash
+python -m pytest -m ui
+```
+
+Las pruebas API, los demás casos UI, los datos externos y los reportes se incorporarán en las siguientes etapas.

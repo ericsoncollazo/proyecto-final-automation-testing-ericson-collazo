@@ -1,4 +1,17 @@
-"""Configuración y fixtures compartidos de Pytest.
+"""Configuración y recursos compartidos para las pruebas."""
 
-Las fixtures del navegador y del cliente API se agregarán en las siguientes etapas.
-"""
+import pytest
+from selenium import webdriver
+
+
+@pytest.fixture
+def navegador():
+    """Inicia Chrome para una prueba y lo cierra al terminar."""
+    opciones = webdriver.ChromeOptions()
+    opciones.add_argument("--window-size=1440,900")
+
+    controlador = webdriver.Chrome(options=opciones)
+    try:
+        yield controlador
+    finally:
+        controlador.quit()
