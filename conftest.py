@@ -1,5 +1,6 @@
 """Configuración y recursos compartidos para las pruebas."""
 
+import base64
 import logging
 import re
 from pathlib import Path
@@ -62,7 +63,10 @@ def pytest_runtest_makereport(item, call):
             (RUTA_CAPTURAS / f"{nombre}.png").write_bytes(imagen)
 
             extras = getattr(reporte, "extras", [])
-            extras.append(pytest_html.extras.png(imagen, name="Captura de pantalla"))
+            imagen_base64 = base64.b64encode(imagen).decode("ascii")
+            extras.append(
+                pytest_html.extras.png(imagen_base64, name="Captura de pantalla")
+            )
             reporte.extras = extras
         except Exception:
             logger.exception("No se pudo guardar la captura de %s", reporte.nodeid)
@@ -71,4 +75,3 @@ def pytest_runtest_makereport(item, call):
 def pytest_html_report_title(report):
     """Asigna un título en español al informe HTML."""
     report.title = "Reporte de pruebas de automatización"
-
