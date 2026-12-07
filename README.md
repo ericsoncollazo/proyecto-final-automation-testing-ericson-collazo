@@ -59,3 +59,14 @@ Los siete casos API cubren consulta, filtrado, creación con dos conjuntos de da
 
 Cada ejecución genera un reporte HTML en `reports/reporte.html` y registra los resultados en `logs/ejecucion.log`. Si falla una prueba UI, guarda la captura en `screenshots/` y la adjunta al reporte. Al volver a ejecutar las pruebas, estos archivos se actualizan.
 
+## Demostraciones de captura ante fallos
+
+Los dos casos de `demostraciones/test_captura_fallo.py` provocan fallos a propósito: uno busca un producto que no existe y el otro espera una cantidad incorrecta en el carrito. Están fuera de la carpeta `tests/`, así que no se incluyen en los 14 casos habituales. Al ejecutarlos se esperan dos resultados `FAILED`; cada uno genera su captura en `screenshots/` y ambas se adjuntan a un reporte separado.
+
+Ejecutalo desde PowerShell en la carpeta principal del proyecto:
+
+```powershell
+& ".\.venv\Scripts\python.exe" -m pytest demostraciones/test_captura_fallo.py -v -o "addopts=-ra" --html=reports/reporte_fallo_demo.html --self-contained-html
+```
+
+Es normal que este comando termine con dos pruebas fallidas: son demostraciones de la captura. Para regenerar el reporte normal con los casos del proyecto, ejecutá nuevamente `& ".\.venv\Scripts\python.exe" -m pytest -v`.
