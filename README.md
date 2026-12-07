@@ -56,5 +56,5 @@ Los siete casos API cubren consulta, filtrado, creación con dos conjuntos de da
 python -m pytest -m api -v
 ```
 
-Los reportes se incorporarán en las siguientes etapas.
+Cada ejecución genera un reporte HTML en `reports/reporte.html` y registra los resultados en `logs/ejecucion.log`. Si falla una prueba UI, guarda la captura en `screenshots/` y la adjunta al reporte. Al volver a ejecutar las pruebas, estos archivos se actualizan.
 
