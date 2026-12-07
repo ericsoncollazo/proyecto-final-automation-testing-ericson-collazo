@@ -1,26 +1,26 @@
-# Python
+# Archivos temporales de Python
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Virtual environments
+# Entornos virtuales
 .venv/
 venv/
 ENV/
 env/
 
-# Pytest and coverage
+# Pytest y cobertura
 .pytest_cache/
 .coverage
 htmlcov/
 
-# IDEs and operating systems
+# Editores y sistemas operativos
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Generated test artifacts (keep the directories in Git)
+# Archivos de ejecución generados (se conservan las carpetas en Git)
 screenshots/*
 !screenshots/.gitkeep
 reports/*
