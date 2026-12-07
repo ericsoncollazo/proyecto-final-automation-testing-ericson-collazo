@@ -58,3 +58,56 @@ def test_eliminar_publicacion_devuelve_respuesta_vacia():
     assert respuesta.status_code == 200
     assert respuesta.json() == {}
 
+
+@pytest.mark.api
+def test_filtrar_publicaciones_por_usuario():
+    """El filtro devuelve publicaciones del usuario solicitado."""
+    respuesta = requests.get(
+        f"{URL_BASE}/posts",
+        params={"userId": 1},
+        timeout=TIEMPO_ESPERA,
+    )
+
+    assert respuesta.status_code == 200
+    publicaciones = respuesta.json()
+    assert publicaciones
+    assert all(publicacion["userId"] == 1 for publicacion in publicaciones)
+
+
+@pytest.mark.api
+def test_actualizar_publicacion_completa():
+    """La actualización completa devuelve los campos enviados."""
+    datos = {
+        "id": 1,
+        "userId": 1,
+        "title": "Publicación actualizada completamente",
+        "body": "Contenido actualizado para la prueba de API.",
+    }
+
+    respuesta = requests.put(
+        f"{URL_BASE}/posts/1",
+        json=datos,
+        timeout=TIEMPO_ESPERA,
+    )
+
+    assert respuesta.status_code == 200
+    publicacion = respuesta.json()
+    assert publicacion == datos
+
+
+@pytest.mark.api
+def test_actualizar_titulo_de_publicacion():
+    """La actualización parcial devuelve el nuevo título."""
+    datos = {"title": "Título actualizado parcialmente"}
+
+    respuesta = requests.patch(
+        f"{URL_BASE}/posts/1",
+        json=datos,
+        timeout=TIEMPO_ESPERA,
+    )
+
+    assert respuesta.status_code == 200
+    publicacion = respuesta.json()
+    assert publicacion["id"] == 1
+    assert publicacion["title"] == datos["title"]
+
