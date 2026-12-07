@@ -13,16 +13,16 @@ Proyecto final de automatización de pruebas UI y API con Python. La base se org
 ## Estructura
 
 ```text
-pages/          Objetos de página para las pruebas UI
- tests/ui/      Pruebas de interfaz de usuario
- tests/api/     Pruebas de API
-datos/          Datos externos de prueba
-utils/          Utilidades compartidas
-screenshots/    Capturas generadas durante la ejecución
-reports/        Reportes de ejecución
-logs/           Archivos de log
-conftest.py     Fixtures y configuración compartida de Pytest
-pytest.ini      Configuración de Pytest
+pages/           Objetos de página para las pruebas UI
+tests/ui/        Pruebas de interfaz de usuario
+tests/api/       Pruebas de API
+datos/           Datos externos de prueba
+utils/           Utilidades compartidas
+screenshots/     Capturas generadas durante la ejecución
+reports/         Reportes de ejecución
+logs/            Archivos de log
+conftest.py      Fixtures y configuración compartida de Pytest
+pytest.ini       Configuración de Pytest
 requirements.txt Dependencias del proyecto
 ```
 
