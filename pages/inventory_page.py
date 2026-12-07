@@ -1,6 +1,8 @@
 """Acciones y verificaciones de la página de inventario."""
 
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 
 
 class PaginaInventario:
@@ -20,13 +22,21 @@ class PaginaInventario:
 
     def nombres_productos(self):
         """Devuelve los nombres visibles en el inventario."""
-        elementos = self.navegador.find_elements(*self.NOMBRES_PRODUCTOS)
+        elementos = WebDriverWait(self.navegador, 10).until(
+            EC.presence_of_all_elements_located(self.NOMBRES_PRODUCTOS)
+        )
         return [elemento.text for elemento in elementos]
 
     def agregar_mochila_al_carrito(self):
         """Agrega la mochila Sauce Labs al carrito."""
-        self.navegador.find_element(*self.BOTON_AGREGAR_MOCHILA).click()
+        boton = WebDriverWait(self.navegador, 10).until(
+            EC.element_to_be_clickable(self.BOTON_AGREGAR_MOCHILA)
+        )
+        boton.click()
 
     def cantidad_en_carrito(self):
         """Devuelve el número que aparece en la insignia del carrito."""
-        return self.navegador.find_element(*self.INSIGNIA_CARRITO).text
+        insignia = WebDriverWait(self.navegador, 10).until(
+            EC.visibility_of_element_located(self.INSIGNIA_CARRITO)
+        )
+        return insignia.text
